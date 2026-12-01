@@ -43,7 +43,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{font-synthesis:none}button,input,select,textarea,optgroup,option,::placeholder{font-family:var(--sans)}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-padding-top:84px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:clip}.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:var(--ser);font-weight:500;line-height:1.2;margin:0;text-wrap:balance}
@@ -84,7 +85,8 @@ body.noph .ph{background:none;padding:0;outline:0}
 .menu.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.7,0,.2,1)}
 .menu a{font:500 30px/1.2 var(--ser);padding:14px 0;border-bottom:1px solid var(--line-d)}
 .menu .btn{margin-top:auto;font-size:18px;flex:none}
-.menu a{flex:none}
+.menu a{flex:none;opacity:0;transform:translateY(16px);transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.menu.open a{opacity:1;transform:none}.menu.open a:nth-of-type(1){transition-delay:0.17s}.menu.open a:nth-of-type(2){transition-delay:0.22s}.menu.open a:nth-of-type(3){transition-delay:0.27s}.menu.open a:nth-of-type(4){transition-delay:0.32s}.menu.open a:nth-of-type(5){transition-delay:0.37s}.menu.open a:nth-of-type(6){transition-delay:0.42s}.menu.open a:nth-of-type(7){transition-delay:0.47s}
 .menu-x{position:absolute;top:18px;left:20px;width:48px;height:48px;background:none;border:1px solid var(--line-d);color:#fff;font-size:24px;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:100svh;background:var(--char);color:#efeae3;overflow:hidden;display:grid;align-items:center;padding:120px max(5vw,20px) 64px}
@@ -273,7 +275,6 @@ footer{background:#141312;color:#a49d95;font-size:15px}
 .soc svg{width:18px;height:18px;fill:currentColor}
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:26px;font-size:13.5px}
 /* mobile bar, pre-launch */
-.mbar{display:none}
 .pl-btn{position:fixed;bottom:22px;left:22px;z-index:70;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:#fff;color:#1c1b1a;border:0;border-radius:30px;box-shadow:0 10px 30px rgba(0,0,0,.3);font:500 14px var(--sans);cursor:pointer}
 .pl-btn i{font-style:normal;background:var(--cu);color:#fff;border-radius:20px;padding:1px 9px;font-size:13px}
 .pl{position:fixed;inset:0 auto 0 0;width:min(460px,100%);z-index:80;background:#fbf9f6;color:#1c1b1a;transform:translateX(-102%);transition:.45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;box-shadow:20px 0 60px rgba(0,0,0,.35)}
@@ -292,6 +293,17 @@ footer{background:#141312;color:#a49d95;font-size:15px}
 .pl .it input:checked~div{opacity:.45;text-decoration:line-through}
 .pl-x{position:absolute;top:18px;left:18px;width:44px;height:44px;border:1px solid #e3dcd2;background:none;font-size:22px;cursor:pointer;color:#1c1b1a}
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+/* floating contact */
+.fab{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:58;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 24px 0 20px;border-radius:40px;background:var(--cu);color:#fff;font:500 16px var(--sans);box-shadow:0 12px 32px rgba(216,114,46,.38),0 2px 6px rgba(0,0,0,.25);transform:translateY(140%) scale(.9);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1.15),opacity .35s,background .3s;-webkit-tap-highlight-color:transparent}
+.fab.show{transform:none;opacity:1}
+.fab:hover{background:var(--cu-d)}.fab:active{transform:scale(.96)}
+.fab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+.fab::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--cu);animation:fabp 2.6s ease-out infinite;pointer-events:none}
+@keyframes fabp{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.35,1.6);opacity:0}}
+form.ping{animation:ping 1.4s ease}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(216,114,46,.0)}30%{box-shadow:0 0 0 6px rgba(216,114,46,.55)}100%{box-shadow:0 0 0 0 rgba(216,114,46,0)}}
+html{-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.97)}
 @media(max-width:1240px){.nav,.hdr .btn{display:none}.burger{display:block}}
 @media(max-width:1060px){.svc,.posts,.why{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .ln{display:none}.ft{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){
@@ -299,14 +311,25 @@ footer{background:#141312;color:#a49d95;font-size:15px}
  .port{order:-1;max-width:380px;max-height:none}.hero .wrap{text-align:center}.hero .kick{justify-content:center}.hero .lead{margin-inline:auto}.acts{justify-content:center}
  .pillars{grid-template-columns:minmax(0,1fr);text-align:start;gap:16px}.scrollcue{display:none}
  .f-img{max-width:340px;margin-inline:auto}
- .mbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;position:fixed;inset:auto 0 0;z-index:45;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(29,28,27,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line-d);transform:translateY(110%);transition:.4s}
- .mbar.show{transform:none}.mbar .btn{min-height:50px}
- .mbar .wa{width:54px;padding:0;border:1px solid var(--line-d);color:#fff}
- body{padding-bottom:76px}.pl-btn{bottom:88px;left:12px;min-height:44px;width:44px;padding:0;justify-content:center;font-size:0}.pl-btn i{font-size:13px;padding:2px 8px}
+ .pl-btn{bottom:calc(16px + env(safe-area-inset-bottom));left:14px;min-height:48px;width:48px;padding:0;justify-content:center;font-size:0}.pl-btn i{font-size:13px;padding:2px 8px}
  .svc article{gap:10px}.svc li{font-size:12.5px}
+ .hdr.solid,.r-bar,.namecard{backdrop-filter:none;-webkit-backdrop-filter:none}.hdr.solid{background:rgba(29,28,27,.97)}.namecard{background:rgba(29,28,27,.92)}
+ .fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:52px;padding:0 20px 0 16px;font-size:15px}
+ .rv{transform:translateY(16px);transition-duration:.7s}
+ .hero{padding-bottom:48px}.port{max-width:320px}.pillars{margin-top:36px}
+ .band{padding-block:clamp(56px,12vw,80px)}
 }
 @media(max-width:600px){
- body{font-size:16px}.svc,.posts,.why,.steps,.ft{grid-template-columns:minmax(0,1fr)}
+ body{font-size:16px}.why,.steps,.ft{grid-template-columns:minmax(0,1fr)}
+ .svc,.posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:14px;margin-inline:calc(-1 * max(5vw,20px));padding:4px max(5vw,20px) 18px;background:none;border:0;scroll-padding-inline:max(5vw,20px)}
+ .svc::-webkit-scrollbar,.posts::-webkit-scrollbar{display:none}
+ .svc article,.posts article{flex:0 0 84%;scroll-snap-align:start;border:1px solid var(--line)}
+ .posts article{border:0}
+ .svc .rv,.posts .rv{opacity:1;transform:none}
+ .dots{display:flex;justify-content:center;gap:7px;margin-top:4px}.dots b{width:7px;height:7px;border-radius:9px;background:var(--line);transition:.35s}.dots b.on{width:22px;background:var(--cu)}
+ .steps{gap:0;margin-top:40px}.steps>div{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:18px;padding-bottom:30px}
+ .steps>div::before{content:"";position:absolute;top:56px;bottom:0;right:27.5px;width:1px;background:var(--line-d)}.steps>div:last-child::before{display:none}
+ .steps i{grid-row:span 2;margin:0}.steps h3{align-self:end;margin-top:6px}
  .vmv article{grid-template-columns:minmax(0,1fr);gap:8px}
  form{grid-template-columns:minmax(0,1fr)}.svc article{padding:32px 24px}
  .namecard{right:-4px;padding:12px 16px}.namecard b{font-size:19px}
@@ -324,7 +347,7 @@ footer{background:#141312;color:#a49d95;font-size:15px}
  <a href="#contact" class="btn btn-cu">احجز استشارة</a>
  <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
 </div></header>
-<div class="menu" id="menu" aria-hidden="true">
+<div class="menu" id="menu" aria-hidden="true" data-lenis-prevent>
  <button class="menu-x" id="menuX" aria-label="إغلاق القائمة">×</button>
  <a href="#about">من نحن</a><a href="#services">خدماتنا</a><a href="#founder">الشريك المؤسِّس والرئيس التنفيذي</a><a href="#approach">منهجنا</a><a href="#insights">المعرفة القانونية</a><a href="#contact">تواصل معنا</a>
  <a href="#contact" class="btn btn-cu">احجز استشارة</a>
@@ -658,17 +681,17 @@ footer{background:#141312;color:#a49d95;font-size:15px}
 <a href="https://misa.gov.sa/app/uploads/2025/06/اللائحة-التنفيذية-لنظام-الاستثمار.pdf">اللائحة التنفيذية لنظام الاستثمار، وزارة الاستثمار</a></div>
 </template>
 
-<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle" aria-hidden="true">
+<div class="reader" id="reader" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="rTitle" aria-hidden="true">
  <div class="r-bar"><button class="r-x" id="rX" aria-label="إغلاق المقال">×</button><b id="rBarT"></b><span class="r-prog" id="rProg"></span></div>
  <div class="r-hero"><img id="rImg" alt=""><div class="r-head"><div><small id="rCat"></small><h1 id="rTitle"></h1><div class="r-meta"><span>LexGov للمحاماة والحوكمة</span><span>آخر تحديث: ديسمبر 2026</span><span id="rRead"></span></div></div></div></div>
  <article class="r-body" id="rBody"></article>
  <div class="r-cta"><h3>هل تحتاج تطبيق هذا على منشأتك؟</h3><p>كل حالة لها تفاصيلها. تحدث مع فريقنا لدراسة وضعك تحديدًا.</p><button class="btn btn-cu" id="rCta">احجز استشارة</button></div>
  <nav class="r-next" id="rNext" aria-label="مقالات أخرى"></nav>
 </div>
-<div class="mbar" id="mbar"><a href="#contact" class="btn btn-cu">احجز استشارة</a><a href="#contact" class="btn wa" aria-label="واتساب"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5 0a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.6-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.7-1.2 2.2 2.2 0 00.2-1.2c-.1-.1-.3-.2-.6-.3z"/></svg></a></div>
 
+<a href="#contact" class="fab" id="fab" aria-label="تواصل معنا، انتقل إلى نموذج طلب الاستشارة"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20.5l1.5-4.6A8 8 0 1121 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6" stroke-linecap="round"/></svg><span>تواصل معنا</span></a>
 <button class="pl-btn" id="plBtn" aria-label="قائمة ما قبل الإطلاق">قبل الإطلاق <i id="plCount">0</i></button>
-<aside class="pl" id="pl" aria-label="قائمة ما قبل الإطلاق">
+<aside class="pl" id="pl" aria-label="قائمة ما قبل الإطلاق" data-lenis-prevent>
  <button class="pl-x" id="plX" aria-label="إغلاق">×</button>
  <header><h3>قائمة ما قبل الإطلاق</h3><p>هذه نسخة تجريبية. البيانات المظلّلة بالبرتقالي مؤقتة، وكل بند أدناه يجب استكماله قبل نشر الموقع للعموم.</p>
   <div class="bar"><b id="plBar" style="width:0"></b></div>
@@ -676,8 +699,18 @@ footer{background:#141312;color:#a49d95;font-size:15px}
  <div class="list" id="plList"></div>
 </aside>
 
+<script src="assets/lenis.min.js"></script>
 <script>
 {
+// ===== slow smooth scrolling =====
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lenis=null;
+if(window.Lenis&&!RM){try{lenis=new Lenis({lerp:.065,wheelMultiplier:.85,smoothWheel:true,syncTouch:false});const lr=t=>{lenis.raf(t);requestAnimationFrame(lr)};requestAnimationFrame(lr)}catch(e){lenis=null}}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const go=(t,o={})=>{const off=o.offset??-84;
+ if(lenis)lenis.scrollTo(t,{offset:typeof t==='number'?0:off+84,duration:o.duration??1.8,easing:ease,onComplete:o.done});
+ else{const y=typeof t==='number'?t:t.getBoundingClientRect().top+scrollY+off;scrollTo({top:y,behavior:RM?'auto':'smooth'});if(o.done)setTimeout(o.done,RM?0:900)}};
+const lock=on=>{if(lenis)on?lenis.stop():lenis.start()};
 const $=s=>document.querySelector(s);
 const ic={
  legal:'<path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 006 0zM18 7l-3 7a3 3 0 006 0z"/>',
@@ -710,14 +743,14 @@ const openArt=id=>{const a=AR.find(x=>x.id===id);if(!a)return;const i=AR.indexOf
  rBody.insertAdjacentHTML('beforeend','<p class="disc">هذا المقال للتوعية العامة بالأنظمة السعودية كما هي في تاريخ آخر تحديث، ولا يُعد استشارة قانونية. تختلف المعالجة النظامية بحسب وقائع كل حالة، ويُنصح بمراجعة مختص قبل اتخاذ أي قرار.</p>');
  $('#rNext').innerHTML=`<a href="#${pv.id}"><span>المقال السابق</span><b>${pv.title}</b></a><a href="#${nx.id}"><span>المقال التالي</span><b>${nx.title}</b></a>`;
  if(!rd.classList.contains('open'))lastFocus=document.activeElement;
- rd.classList.add('open');rd.setAttribute('aria-hidden','false');document.body.classList.add('locked');rd.scrollTop=0;$('#rX').focus({preventScroll:true});document.title=a.title+' | LexGov'};
-const closeArt=()=>{if(!rd.classList.contains('open'))return;rd.classList.remove('open');rd.setAttribute('aria-hidden','true');document.body.classList.remove('locked');document.title='LexGov | المحاماة والحوكمة';
+ rd.classList.add('open');rd.setAttribute('aria-hidden','false');document.body.classList.add('locked');lock(true);rd.scrollTop=0;$('#rX').focus({preventScroll:true});document.title=a.title+' | LexGov'};
+const closeArt=()=>{if(!rd.classList.contains('open'))return;rd.classList.remove('open');rd.setAttribute('aria-hidden','true');document.body.classList.remove('locked');lock(false);document.title='LexGov | المحاماة والحوكمة';
  if(location.hash&&AR.some(a=>'#'+a.id===location.hash))history.replaceState(null,'','#insights');if(lastFocus)lastFocus.focus({preventScroll:true})};
 const route=()=>{const h=location.hash.slice(1);if(AR.some(a=>a.id===h))openArt(h);else closeArt()};
 addEventListener('hashchange',route);route();
 $('#posts').addEventListener('click',e=>{const c=e.target.closest('[data-open]');if(c)location.hash=c.dataset.open});
 $('#posts').addEventListener('keydown',e=>{const c=e.target.closest('[data-open]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();location.hash=c.dataset.open}});
-$('#rX').onclick=closeArt;$('#rCta').onclick=()=>{closeArt();setTimeout(()=>$('#contact').scrollIntoView(),50)};
+$('#rX').onclick=closeArt;$('#rCta').onclick=()=>{closeArt();setTimeout(()=>go($('#form'),{offset:-100,duration:1.6}),80)};
 rd.addEventListener('scroll',()=>{const m=rd.scrollHeight-rd.clientHeight;$('#rProg').style.transform=`scaleX(${m>0?rd.scrollTop/m:0})`},{passive:true});
 const so={'لينكدإن':'M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.6c0-1.3 0-3-1.9-3s-2.1 1.5-2.1 2.9V21H9z','إكس':'M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z','واتساب':'M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2z'};
 $('#soc').innerHTML=Object.entries(so).map(([k,d])=>`<a href="#contact" aria-label="${k}" class="ph"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></a>`).join('');
@@ -725,11 +758,23 @@ $('#yr').textContent=new Date().getFullYear();
 // hero words
 document.querySelectorAll('#h1 .w').forEach((w,i)=>w.style.animationDelay=(.15+i*.09)+'s');
 // header & mobile bar
-const hdr=$('#hdr'),mb=$('#mbar');
-const onS=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);mb.classList.toggle('show',y>innerHeight*.7)};
+const hdr=$('#hdr'),fab=$('#fab');let ctIn=false;
+const onS=()=>{const y=scrollY;hdr.classList.toggle('solid',y>40);fab.classList.toggle('show',y>innerHeight*.6&&!ctIn)};
+new IntersectionObserver(es=>{ctIn=es[0].isIntersecting;onS()},{threshold:.15}).observe($('#contact'));
+fab.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const f=$('#form');
+ go(f,{offset:-Math.max(90,(innerHeight-f.offsetHeight)/2),duration:2,done:()=>{f.classList.remove('ping');void f.offsetWidth;f.classList.add('ping');if(matchMedia('(pointer:fine)').matches)$('#f-name').focus({preventScroll:true})}})});
+// in-page anchors: slow eased scroll (article hashes keep their routing)
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.reader')||a.id==='fab')return;const h=a.getAttribute('href');
+ if(h.length<2||AR.some(x=>'#'+x.id===h))return;const t=h==='#top'?0:document.querySelector(h);if(t==null)return;e.preventDefault();setTimeout(()=>go(t),menu.classList.contains('open')?0:0)});
+// mobile carousels: dots
+['#svc','#posts'].forEach(sel=>{const c=$(sel),items=[...c.children];if(items.length<2)return;
+ const d=document.createElement('div');d.className='dots';d.setAttribute('aria-hidden','true');d.innerHTML=items.map(()=>'<b></b>').join('');c.after(d);
+ const bs=[...d.children];const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){const i=items.indexOf(e.target);bs.forEach((b,k)=>b.classList.toggle('on',k===i))}}),{root:c,threshold:[.6]});
+ items.forEach(it=>io2.observe(it));bs[0].classList.add('on');
+ const mq=matchMedia('(max-width:600px)'),tg=()=>d.style.display=mq.matches?'':'none';tg();mq.addEventListener('change',tg)});
 addEventListener('scroll',onS,{passive:true});onS();
 const menu=$('#menu'),bg=$('#burger');
-const tog=o=>{menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':''};
+const tog=o=>{menu.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);menu.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';lock(o)};
 bg.onclick=()=>tog(true);$('#menuX').onclick=()=>tog(false);menu.querySelectorAll('a').forEach(a=>a.onclick=()=>tog(false));
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -40px'});
@@ -787,9 +832,10 @@ if(!red){
  document.querySelectorAll('h1,h2').forEach(h=>{if(!h.querySelector('.k'))return;ko.observe(h);
   h.addEventListener('mouseenter',()=>h.querySelectorAll('.k').forEach(k=>setK(k,+k.dataset.n+4)));
   h.addEventListener('mouseleave',()=>h.querySelectorAll('.k').forEach(k=>setK(k,+k.dataset.n)))});
- const D=[...document.querySelectorAll('[data-d],[data-s]')].map(el=>({el,d:+el.dataset.d||0,s:+el.dataset.s||0}));
+ const D=fine?[...document.querySelectorAll('[data-d],[data-s]')].map(el=>({el,d:+el.dataset.d||0,s:+el.dataset.s||0})):[];
+ let half=0;const mh=()=>half=tkd.scrollWidth/2;addEventListener('resize',mh);setTimeout(mh,300);
  const tk=$('.tick'),tkd=$('#tick'),prog=$('#prog'),glow=$('#glow'),ln=$('#steps .ln'),stp=$('#steps'),cur=$('#cur'),ring=$('#ring'),hero=$('.hero'),sd=[...document.querySelectorAll('#steps>div')];
- tk.classList.add('js');
+ tk.classList.add('js');mh();
  let mx=0,my=0,sx=0,sy=0,px=innerWidth*.3,py=innerHeight*.4,rx=px,ry=py,gx=px,gy=py,ly=scrollY,vel=0,tx=0;
  addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY;mx=px/innerWidth*2-1;my=py/innerHeight*2-1;if(fine)document.documentElement.classList.add('cc')},{passive:true});
  document.addEventListener('mouseleave',()=>document.documentElement.classList.remove('cc'));
@@ -798,14 +844,14 @@ if(!red){
   const y=scrollY,ih=innerHeight;vel+=((y-ly)-vel)*.15;ly=y;
   for(const o of D){let off=0;if(o.s){const r=o.el.parentElement.getBoundingClientRect();if(r.bottom<-200||r.top>ih+200)continue;off=(r.top+r.height/2-ih/2)*o.s}
    o.el.style.transform=`translate3d(${(sx*o.d).toFixed(2)}px,${(sy*o.d+off).toFixed(2)}px,0)`}
-  const hr=hero.getBoundingClientRect();gx+=(px-gx)*.06;gy+=(py-gy)*.06;
-  if(hr.bottom>0)glow.style.transform=`translate3d(${gx}px,${gy-hr.top}px,0)`;
-  tx+=.55+Math.min(Math.abs(vel)*.35,14);const half=tkd.scrollWidth/2;if(tx>=half)tx-=half;tkd.style.transform=`translateX(${tx}px)`;
+  if(fine){const hr=hero.getBoundingClientRect();gx+=(px-gx)*.06;gy+=(py-gy)*.06;
+  if(hr.bottom>0)glow.style.transform=`translate3d(${gx}px,${gy-hr.top}px,0)`}
+  tx+=.55+Math.min(Math.abs(vel)*.35,14);if(half&&tx>=half)tx-=half;tkd.style.transform=`translateX(${tx}px)`;
   const dh=document.documentElement.scrollHeight-ih;prog.style.transform=`scaleX(${dh>0?y/dh:0})`;
   if(ln){const r=stp.getBoundingClientRect(),p=Math.max(0,Math.min(1,(ih*.85-r.top)/(r.height+ih*.25)));ln.style.setProperty('--p',p.toFixed(3));
    const lr=ln.getBoundingClientRect(),vis=lr.width>0;
    for(const d of sd){const c=d.querySelector('i').getBoundingClientRect(),on=vis?p>=(lr.right-(c.left+c.width/2))/lr.width:c.top<ih*.7;d.classList.toggle('on',on)}}
-  rx+=(px-rx)*.18;ry+=(py-ry)*.18;cur.style.transform=`translate3d(${px}px,${py}px,0)`;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`;
+  if(fine){rx+=(px-rx)*.18;ry+=(py-ry)*.18;cur.style.transform=`translate3d(${px}px,${py}px,0)`;ring.style.transform=`translate3d(${rx}px,${ry}px,0)`}
   requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
  if(fine){
