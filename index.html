@@ -112,6 +112,11 @@ body.noph .ph{background:none;padding:0;outline:0}
 .scrollcue{position:absolute;bottom:22px;left:50%;width:1px;height:46px;background:linear-gradient(var(--cu),transparent);animation:cue 2.2s infinite}
 @keyframes up{to{opacity:1;transform:none}}@keyframes fade{to{opacity:1}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hero-sky{position:absolute;inset:auto 0 0;height:clamp(170px,27vw,400px);overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.hero-sky img{position:absolute;top:0;left:0;width:100%;height:auto;opacity:0;animation:skyin 2.2s .6s cubic-bezier(.2,.7,.2,1) forwards;will-change:transform}
+@keyframes skyin{from{opacity:0;translate:0 60px}to{opacity:.24;translate:0 0}}
+@media(max-width:860px){.hero-sky{height:250px}.hero-sky img{width:190%;left:-42%}}
+.hero-bg{-webkit-mask-image:linear-gradient(#000 55%,transparent 88%);mask-image:linear-gradient(#000 55%,transparent 88%)}
 /* ticker */
 .tick{background:var(--cu);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:500 17px var(--ser)}
 .tick div{display:inline-flex;gap:48px;padding-inline-end:48px;animation:tk 40s linear infinite}
@@ -343,7 +348,7 @@ html{-webkit-tap-highlight-color:transparent}
  .namecard{right:-4px;padding:12px 16px}.namecard b{font-size:19px}
  .acts .btn{flex:1 1 100%}.cred{padding:22px}
 }
-@media(prefers-reduced-motion:reduce){.cur,.ring{display:none}*,*::before{animation:none!important;transition:none!important}.hero h1 .w,.hero .lead,.acts,.pillars,.port,.rv{opacity:1;transform:none}.sig path{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.cur,.ring{display:none}*,*::before{animation:none!important;transition:none!important}.hero h1 .w,.hero .lead,.acts,.pillars,.port,.rv{opacity:1;transform:none}.hero-sky img{opacity:.24}.sig path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -363,7 +368,7 @@ html{-webkit-tap-highlight-color:transparent}
 
 <main id="top">
 <section class="hero">
- <div class="hero-bg" data-d="-10" data-s="-.15"></div><div class="hero-glow" id="glow"></div>
+ <div class="hero-bg" data-d="-10" data-s="-.15"></div><div class="hero-glow" id="glow"></div><div class="hero-sky" aria-hidden="true"><img data-s=".08" src="assets/kafd-skyline.webp" alt="" width="1346" height="715" fetchpriority="low"></div>
  <div class="wrap">
   <div>
    <div class="kick">محاماة · حوكمة · امتثال</div>
